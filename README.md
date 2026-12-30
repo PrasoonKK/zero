@@ -172,6 +172,12 @@ The installer is output to `dist/`. Requires Windows build tools.
 
 ---
 
+## Author
+
+Built by [Prasoon Kumar Kashyap](https://github.com/PrasoonKK). The first commits show a different name because I made them on a family member's laptop.
+
+---
+
 ## License
 
 MIT — see [LICENSE](LICENSE) for details.
