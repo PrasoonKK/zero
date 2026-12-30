@@ -38,7 +38,7 @@ Download from [git-scm.com](https://git-scm.com). Use all default options during
 ### Step 1 — Clone the repository
 
 ```bash
-git clone https://github.com/your-org/zero.git
+git clone https://github.com/PrasoonKK/zero.git
 cd zero
 ```
 
@@ -65,20 +65,20 @@ ollama pull codellama
 npm run dev
 ```
 
-The Electron window opens automatically. On first launch, Zero walks you through the initial configuration.
+The Electron window opens automatically.
 
 ---
 
-## First Run Walkthrough
+## First Run
 
-When Zero opens for the first time:
+Zero works with its defaults if you pulled the models above. Open Settings from the gear icon to change any of these:
 
-1. **Model selection** — Zero detects your available Ollama models and pre-selects `mistral` as the chat model. Confirm or change the selection.
-2. **Hotkey** — The default global hotkey is `Ctrl+Space`. You can change it now or later in Settings.
+1. **Models** — The default chat model is `mistral` and the default coder model is `codellama`. Enter another name if you pulled different ones.
+2. **Hotkey** — The default global hotkey is `Ctrl+Shift+A`. Restart Zero after changing it.
 3. **Optional: OpenRouter key** — If you want cloud fallback when Ollama is offline, paste your OpenRouter API key. Leave blank to skip.
 4. **Optional: Groq key** — Paste a free Groq key to enable voice input. Get one at [console.groq.com/keys](https://console.groq.com/keys).
 
-After completing the walkthrough, Zero is ready to use.
+Click save in Settings to keep your changes.
 
 ---
 
@@ -130,4 +130,4 @@ If the issue persists, delete `%APPDATA%\zero-ai-assistant\` and relaunch. This 
 
 **Symptom:** Dev server fails to start with `EADDRINUSE`.
 
-**Fix:** Another process is using the Vite dev server port. Kill it or change the port in `vite.config.ts`.
+**Fix:** Another process is using the Vite dev server port. Kill it or change the port in `electron.vite.config.ts`.

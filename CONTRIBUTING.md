@@ -20,7 +20,7 @@ Thank you for your interest in contributing to Zero. This document explains how 
    ```bash
    git checkout -b feat/your-feature-name
    ```
-5. Make your changes, commit, and **open a Pull Request** against `main`
+5. Make your changes, commit, and **open a Pull Request** against `master`
 
 ---
 
@@ -28,12 +28,11 @@ Thank you for your interest in contributing to Zero. This document explains how 
 
 - **TypeScript strict mode** is enabled. All new code must be fully typed — avoid `any`.
 - **No native packages** (e.g. packages requiring node-gyp). Zero must install cleanly on Windows without build tools for development.
-- Follow existing file and folder conventions. Components go in `src/components/`, IPC handlers in `src/main/`, and utilities in `src/lib/`.
-- Run the linter before pushing:
+- Follow existing file and folder conventions. Components go in `src/components/`, IPC handlers in `electron/ipc/`, and utilities in `src/lib/`.
+- Run the type check before pushing:
   ```bash
-  npm run lint
+  npm run typecheck
   ```
-- Format with Prettier (runs automatically on commit via the pre-commit hook).
 
 ---
 

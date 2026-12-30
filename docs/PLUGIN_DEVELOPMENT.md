@@ -70,15 +70,12 @@ const files = await api.listFiles('C:\\Users\\me\\Documents');
 // ['report.pdf', 'notes.txt', 'budget.xlsx']
 ```
 
-### `api.http(url, options)`
+### `api.http(url)`
 
-Makes an HTTP request. `options` is passed to the underlying `fetch` call. Returns a Promise resolving to the parsed JSON body, or a string for non-JSON responses.
+Makes a GET request. Returns a Promise resolving to the response body as a string, so parse JSON yourself. Custom methods and headers are not supported.
 
 ```js
-const data = await api.http('https://api.example.com/data', {
-  method: 'GET',
-  headers: { 'Authorization': 'Bearer my-token' }
-});
+const data = JSON.parse(await api.http('https://api.example.com/data'));
 ```
 
 ---
@@ -104,7 +101,7 @@ module.exports = {
     if (!city) return 'Please specify a city, e.g. "weather in London".';
 
     const url = `https://wttr.in/${encodeURIComponent(city)}?format=3`;
-    const result = await api.http(url, { headers: { 'Accept': 'text/plain' } });
+    const result = await api.http(url);
     return result || `Could not fetch weather for ${city}.`;
   }
 };
