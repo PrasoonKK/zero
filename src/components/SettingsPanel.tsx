@@ -256,7 +256,7 @@ export default function SettingsPanel(): React.JSX.Element {
                 </p>
               ) : (
                 <p className="font-mono text-[10px] text-[#444748] mt-1.5">
-                  Without key: uses OS voices (Windows SAPI / macOS). Add key for much better quality.
+                  Without a key, spoken replies use Microsoft&apos;s online voices.
                 </p>
               )}
             </div>
@@ -283,7 +283,7 @@ export default function SettingsPanel(): React.JSX.Element {
                 </div>
                 {settings.voiceMode === 'auto' && (
                   <p className="font-mono text-[10px] text-[#8e9192] mt-2">
-                    Zero listens continuously — speaks when you do, sends automatically. Requires Groq key.
+                    Zero listens continuously — sends what you say automatically. Uses Chromium&apos;s online speech recognition, which may not work in every build.
                   </p>
                 )}
               </div>
@@ -291,7 +291,7 @@ export default function SettingsPanel(): React.JSX.Element {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="font-mono text-sm" style={{ color: 'var(--text-body)' }}>Speak responses (TTS)</p>
-                  <p className="label-caps text-[9px] text-[#444748] mt-0.5">ZERO_SPEAKS_REPLIES</p>
+                  <p className="label-caps text-[9px] text-[#444748] mt-0.5">SENDS_REPLY_TEXT_ONLINE</p>
                 </div>
                 <Toggle
                   on={settings.ttsEnabled}

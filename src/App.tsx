@@ -57,20 +57,20 @@ export default function App(): React.JSX.Element {
       if (saved['ttsEnabled'])      u.ttsEnabled      = saved['ttsEnabled'] === 'true'
       if (saved['elevenLabsKey'])   u.elevenLabsKey   = saved['elevenLabsKey']
       if (Object.keys(u).length) setSettings(u)
-    }).catch(() => {})
+    }).catch(() => {}).finally(() => { void check() })   // greet only once the saved speech setting is known
 
     const check = async () => {
       const online = await ollamaStatus().catch(() => false)
       setOllamaOnline(online)
       // Greet once on first successful connection — only if TTS is enabled
-      if (online && !greetedRef.current && settings.ttsEnabled) {
+      if (online && !greetedRef.current) {
         greetedRef.current = true
+        if (!useChatStore.getState().settings.ttsEnabled) return
         const hour = new Date().getHours()
         const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'
         setTimeout(() => speak(`${greeting}. Zero is online and ready.`), 800)
       }
     }
-    check()
     const id = setInterval(check, 15000)
 
     // Listen for auto-updater events from main process

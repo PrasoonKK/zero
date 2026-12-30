@@ -3,7 +3,7 @@ import { join } from 'path'
 import { registerLLMHandlers } from './ipc/llm'
 import { registerSystemHandlers } from './ipc/system'
 import { registerVoiceHandlers } from './ipc/voice'
-import { registerCacheHandlers, initCache } from './ipc/cache'
+import { registerCacheHandlers, initCache, getSettings } from './ipc/cache'
 import { registerAgentHandlers } from './ipc/agent'
 import { registerPluginHandlers, loadPlugins } from './ipc/plugins'
 import { registerGitHandlers } from './ipc/git'
@@ -12,6 +12,7 @@ import { registerEdgeTTSHandlers } from './ipc/edgetts'
 
 let mainWindow: BrowserWindow | null = null
 let tray: Tray | null = null
+const DEFAULT_HOTKEY = 'Ctrl+Shift+A'
 
 function createWindow(): void {
   mainWindow = new BrowserWindow({
@@ -53,9 +54,12 @@ app.whenReady().then(async () => {
   session.defaultSession.setPermissionCheckHandler((_webContents, permission) => {
     return permission === 'media' || permission === 'microphone' || permission === 'audio-capture'
   })
-  globalShortcut.register('Ctrl+Shift+A', () => {
+  const toggleWindow = (): void => {
     if (mainWindow?.isVisible()) { mainWindow.hide() } else { mainWindow?.show(); mainWindow?.focus() }
-  })
+  }
+  let registered = false
+  try { registered = globalShortcut.register(getSettings()['hotkey'] || DEFAULT_HOTKEY, toggleWindow) } catch { /* not a valid shortcut */ }
+  if (!registered) globalShortcut.register(DEFAULT_HOTKEY, toggleWindow)
   registerLLMHandlers(ipcMain)
   registerSystemHandlers(ipcMain)
   registerVoiceHandlers(ipcMain)

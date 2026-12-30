@@ -71,7 +71,7 @@ const defaultSettings: Settings = {
   accentColor: '#7bd6d1',
   openrouterModel: 'mistralai/mistral-7b-instruct:free',
   voiceMode: 'manual',
-  ttsEnabled: true,
+  ttsEnabled: false,   // speaking sends replies to an online voice service, so it is opt-in
 }
 
 export const useChatStore = create<ChatStore>((set) => ({

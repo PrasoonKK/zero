@@ -16,7 +16,7 @@ On a typical Windows installation this resolves to:
 C:\Users\<YourName>\AppData\Roaming\zero-ai-assistant\zero-cache.json
 ```
 
-The file is created automatically on first launch. You can edit it directly in a text editor, or use the Settings panel inside Zero (`Ctrl+,`).
+The file is created automatically on first launch. You can edit it directly in a text editor, or use the Settings panel inside Zero (gear icon).
 
 ---
 
@@ -51,7 +51,7 @@ The Ollama model used in agent mode and for code-related queries. Selecting a co
 | Field | Value |
 |---|---|
 | Type | `string` |
-| Default | `"Ctrl+Space"` |
+| Default | `"Ctrl+Shift+A"` |
 | Example | `"Alt+Z"`, `"Ctrl+Shift+Space"` |
 
 Global keyboard shortcut to show or hide the Zero window from anywhere on the desktop. Uses Electron's [accelerator format](https://www.electronjs.org/docs/latest/api/accelerator). Changes take effect after restarting Zero.
@@ -74,7 +74,7 @@ UI color theme. Zero respects your choice regardless of the Windows system theme
 | Field | Value |
 |---|---|
 | Type | `string` (hex color) |
-| Default | `"#6366f1"` |
+| Default | `"#7bd6d1"` |
 | Example | `"#10b981"`, `"#f59e0b"` |
 
 Hex color code applied to buttons, highlights, and interactive elements throughout the UI. Use the color picker in Settings to choose visually.
@@ -113,7 +113,41 @@ The OpenRouter model slug to use when falling back to the cloud. Use the `:free`
 | Default | `""` (empty, voice disabled) |
 | Sensitive | Yes |
 
-API key for [Groq](https://console.groq.com). Required for voice input. Groq provides free access to Whisper for transcription. Get a key at [console.groq.com/keys](https://console.groq.com/keys). When this field is empty, the microphone button is hidden.
+API key for [Groq](https://console.groq.com). Required for voice input. Groq provides free access to Whisper for transcription. Get a key at [console.groq.com/keys](https://console.groq.com/keys). When this field is empty, the microphone button shows a reminder to add a key.
+
+---
+
+### `voiceMode`
+
+| Field | Value |
+|---|---|
+| Type | `"off"`, `"manual"` or `"auto"` |
+| Default | `"manual"` |
+
+`manual` records when you click the microphone and sends the recording to Groq. `auto` listens continuously with Chromium's online speech recognition, which may not work in every build.
+
+---
+
+### `ttsEnabled`
+
+| Field | Value |
+|---|---|
+| Type | `"true"` or `"false"` |
+| Default | `"false"` |
+
+Reads replies aloud. The text of each reply is sent to Microsoft's online voices, or to ElevenLabs if `elevenLabsKey` is set.
+
+---
+
+### `elevenLabsKey`
+
+| Field | Value |
+|---|---|
+| Type | `string` |
+| Default | `""` (empty) |
+| Sensitive | Yes |
+
+Optional API key for [ElevenLabs](https://elevenlabs.io) voices. Only used when `ttsEnabled` is on.
 
 ---
 
@@ -123,9 +157,9 @@ API key for [Groq](https://console.groq.com). Required for voice input. Groq pro
 {
   "chatModel": "mistral",
   "coderModel": "codellama",
-  "hotkey": "Ctrl+Space",
+  "hotkey": "Ctrl+Shift+A",
   "theme": "dark",
-  "accentColor": "#6366f1",
+  "accentColor": "#7bd6d1",
   "openrouterKey": "",
   "openrouterModel": "mistralai/mistral-7b-instruct:free",
   "groqKey": ""
@@ -136,6 +170,6 @@ API key for [Groq](https://console.groq.com). Required for voice input. Groq pro
 
 ## Environment Details
 
-Zero does not use environment variables for configuration at runtime. All settings are read from the JSON file above. During development, Vite uses a `.env` file at the project root for build-time constants — see `.env.example` for the available keys.
+Zero does not use environment variables for configuration at runtime. All settings are read from the JSON file above.
 
-The settings file is never transmitted to any server. OpenRouter and Groq API keys are sent only to their respective services when you actively use those features.
+The settings file is never transmitted to any server. OpenRouter, Groq and ElevenLabs API keys are sent only to their respective services when you actively use those features.
